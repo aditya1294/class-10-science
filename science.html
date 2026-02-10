@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Study Video Hub</title>
+  <style>
+    /* Full page canvas for live background */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.7);
+      margin: 0;
+      color: white;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 60px;
+      gap: 30px;
+    }
+
+    .box {
+      width: 260px;
+      height: auto;
+      background: rgba(0,0,0,0.75);
+      border-radius: 20px;
+      text-align: center;
+      padding: 25px 15px;
+      box-shadow: 0 0 20px black;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .box:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 35px cyan;
+    }
+
+    .box h2 {
+      margin-bottom: 20px;
+      color: #00ffff;
+    }
+
+    .box a {
+      display: block;
+      color: #00ffcc;
+      text-decoration: none;
+      margin: 10px 0;
+      font-weight: bold;
+      width: 100%;
+      padding: 8px 0;
+    }
+
+    .box a:hover {
+      color: yellow;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .box {
+        width: 90%;
+        margin-bottom: 20px;
+      }
+    }
+
+    /* Canvas covers entire page */
+    canvas#bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg"></canvas>
+
+  <h1>📚 Study Video Hub</h1>
+
+  <div class="container">
+    <div class="box">
+      <h2>⚡ Physics</h2>
+      <a href="https://www.youtube.com/watch?v=kHVAk96r05Y" target="_blank">Physics Chapter 1</a>
+      <a href="https://www.youtube.com/watch?v=G7zDZwrP6O4" target="_blank">Physics Chapter 2</a>
+      <a href="https://www.youtube.com/watch?v=EJcnBv691cY" target="_blank">Physics Chapter 3</a>
+      <a href="https://www.youtube.com/watch?v=lYGBsKJ0LYs" target="_blank">Physics Chapter 4</a>
+    </div>
+
+    <div class="box">
+      <h2>🧪 Chemistry</h2>
+      <a href="https://www.youtube.com/watch?v=s0CttpllLxM&t=2559s" target="_blank">Chemistry Chapter 1</a>
+      <a href="https://www.youtube.com/watch?v=5bSXK0QttdY" target="_blank">Chemistry Chapter 2</a>
+      <a href="https://www.youtube.com/watch?v=wQp01vd9hb4" target="_blank">Chemistry Chapter 3</a>
+      <a href="https://www.youtube.com/watch?v=bN7etGvBRi4" target="_blank">Chemistry Chapter 4</a>
+    </div>
+  </div>
+
+  <!-- Live Wallpaper Script -->
+  <script>
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const stars = [];
+    const numStars = 150;
+
+    for (let i = 0; i < numStars; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 1.5,
+        dx: (Math.random() - 0.5) * 0.5,
+        dy: (Math.random() - 0.5) * 0.5
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let star of stars) {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'white';
+        ctx.fill();
+        star.x += star.dx;
+        star.y += star.dy;
+
+        // Wrap around edges
+        if (star.x > canvas.width) star.x = 0;
+        if (star.x < 0) star.x = canvas.width;
+        if (star.y > canvas.height) star.y = 0;
+        if (star.y < 0) star.y = canvas.height;
+      }
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // Resize canvas on window resize
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
